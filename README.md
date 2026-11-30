@@ -23,7 +23,7 @@ Main Gameplay
 
 <img width="200" height="400" alt="Screenshot_20261122-113649" src="https://github.com/user-attachments/assets/a0f5edc0-9b5a-4a8e-b856-bcd301c02085" />
 
-Currently the game has 10 Characters to choose from
+Currently the game has 25 Characters to choose from
 
 # Credits and Details
 
