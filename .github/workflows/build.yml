@@ -5,6 +5,8 @@ jobs:
     runs-on: ubuntu-latest
     env:
       GODOT_VERSION_STATUS: rc1
+      SCONS_CACHE: /home/runner/scons_cache
+      SCONS_CACHE_LIMIT: "3072"
       FLAGS: >-
         disable_3d=yes disable_advanced_gui=yes
         module_text_server_adv_enabled=no module_text_server_fb_enabled=yes
@@ -26,6 +28,11 @@ jobs:
         with:
           repository: godotengine/godot
           ref: 7c97c297793ce4711679491d34693a5719a79ebe
+      - uses: actions/cache/restore@v4
+        with:
+          path: ~/scons_cache
+          key: scons-rc1-${{ github.run_id }}
+          restore-keys: scons-rc1-
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -43,8 +50,17 @@ jobs:
         run: scons platform=android arch=arm64 target=template_release optimize=size_extra lto=full debug_symbols=no $FLAGS
       - name: Build debug lib
         run: scons platform=android arch=arm64 target=template_debug $FLAGS
+      - name: Save compile cache
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: ~/scons_cache
+          key: scons-rc1-${{ github.run_id }}
       - name: Make the APK templates
-        run: cd platform/android/java && ./gradlew generateGodotTemplates
+        run: |
+          cd platform/android/java
+          for i in 1 2 3; do ./gradlew generateGodotTemplates --stacktrace && exit 0; echo "Try $i failed"; sleep 30; done
+          exit 1
       - uses: actions/upload-artifact@v4
         with:
           name: android-templates
