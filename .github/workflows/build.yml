@@ -1,10 +1,10 @@
-name: Build Custom Godot Template for arm64-v8a
+name: Build Android template
 on: workflow_dispatch
 jobs:
   build:
     runs-on: ubuntu-latest
     env:
-      GODOT_VERSION_STATUS: beta3
+      GODOT_VERSION_STATUS: rc1
       FLAGS: >-
         disable_3d=yes disable_advanced_gui=yes
         module_text_server_adv_enabled=no module_text_server_fb_enabled=yes
@@ -17,11 +17,15 @@ jobs:
         module_theora_enabled=no module_gltf_enabled=no module_fbx_enabled=no
         module_tga_enabled=no module_bmp_enabled=no module_dds_enabled=no
         module_hdr_enabled=no module_tinyexr_enabled=no module_ktx_enabled=no
+        module_zip_enabled=no module_mbedtls_enabled=no module_regex_enabled=no
+        module_jsonrpc_enabled=no module_interactive_music_enabled=no module_noise_enabled=no
+        module_astcenc_enabled=no module_etcpak_enabled=no module_basis_universal_enabled=no
+        module_bcdec_enabled=no
     steps:
       - uses: actions/checkout@v4
         with:
           repository: godotengine/godot
-          ref: c51ff06e8836a70ea905701c081bf94124dcd6ce
+          ref: 7c97c297793ce4711679491d34693a5719a79ebe
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
