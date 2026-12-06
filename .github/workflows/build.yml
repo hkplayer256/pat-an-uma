@@ -4,7 +4,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env:
-      GODOT_VERSION_STATUS: rc1
+      GODOT_VERSION_STATUS: rc2
       SCONS_CACHE: /home/runner/scons_cache
       SCONS_CACHE_LIMIT: "3072"
       FLAGS: >-
@@ -19,7 +19,7 @@ jobs:
         module_theora_enabled=no module_gltf_enabled=no module_fbx_enabled=no
         module_tga_enabled=no module_bmp_enabled=no module_dds_enabled=no
         module_hdr_enabled=no module_tinyexr_enabled=no module_ktx_enabled=no
-        module_zip_enabled=no module_mbedtls_enabled=no module_regex_enabled=no
+        module_zip_enabled=no module_regex_enabled=no
         module_jsonrpc_enabled=no module_interactive_music_enabled=no module_noise_enabled=no
         module_astcenc_enabled=no module_etcpak_enabled=no module_basis_universal_enabled=no
         module_bcdec_enabled=no
@@ -27,12 +27,12 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: godotengine/godot
-          ref: 7c97c297793ce4711679491d34693a5719a79ebe
+          ref: 5ba7e0ac415f3c73859c42241a0c4c174f7d29a1
       - uses: actions/cache/restore@v4
         with:
           path: ~/scons_cache
-          key: scons-rc1-${{ github.run_id }}
-          restore-keys: scons-rc1-
+          key: scons-${{ github.run_id }}
+          restore-keys: scons-
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -55,7 +55,7 @@ jobs:
         uses: actions/cache/save@v4
         with:
           path: ~/scons_cache
-          key: scons-rc1-${{ github.run_id }}
+          key: scons-${{ github.run_id }}
       - name: Make the APK templates
         run: |
           cd platform/android/java
