@@ -2,13 +2,13 @@
 
 Im planning to add new features in this project / game
 
-### Plans for each update:
+### Plans for this game:
 
 <details>
-<summary>First Update</summary>
+<summary>Alpha Stage</summary>
   
 - Adding proper menu panel
-- Adding 15 more playable characters
+- Adding 21 more playable characters
 - Adding an update checker so players will stay updated
 - Improving the user interface (UI)
 - Adding a settings menu
@@ -16,14 +16,23 @@ Im planning to add new features in this project / game
 </details>
 
 <details>
-<summary>Future Updates</summary>
+<summary>Beta Stage</summary>
 
-- Adding more characters that players on TikTok been asking (If i have access to UmaViewer which i need a PC)
-- Planning to port this game into Windows and Linux as a windowed/companion game  (MacOS and iOS aren't possible)
+- Players will no longer having all characters unlocked in the first launch
 - Adding the use of carats
 - Unlocking Characters by buying them instead of every character unlocked
 - Customizable Backgrounds
+- Adding Tasks to keep players focusing (Main and Daily)
 - Adding statistics to monitor your gameplay
-- Adding more background music
+- Adding Game Achievements
+
+</details>
+
+<details>
+<summary>Future Stage</summary>
+
+- Adding more characters that players on TikTok been asking (If i have access to UmaViewer which i need a PC)
+- Planning to port this game into Windows and Linux as a windowed/companion game  (MacOS and iOS aren't possible)
+- Publishing the game in Itch.io to get more user attention.
 
 </details>
