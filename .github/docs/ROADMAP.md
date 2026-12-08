@@ -18,6 +18,7 @@ Im planning to add new features in this project / game
 <details>
 <summary>Beta Stage</summary>
 
+- User data from Alpha Builds will reset back to the beginning
 - Players will no longer having all characters unlocked in the first launch
 - Adding the use of carats
 - Unlocking Characters by buying them instead of every character unlocked
