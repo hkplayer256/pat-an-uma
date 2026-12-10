@@ -88,7 +88,7 @@ main {
       0deg,
       rgba(255, 255, 255, 1.0),
       rgba(255, 255, 255, 0.5),
-      rgba(255, 255, 255, 0.25)
+      rgba(255, 255, 255, 0.5)
     ),
     url("assets/screenshot-2.png");
   background-size: cover;
@@ -239,7 +239,7 @@ footer p {
   }
 
   .screenshots {
-    grid-template-columns: 1fr;
-    max-width: 340px;
+    grid-template-columns: repeat(2, 1fr);
+    max-width: 360px;
   }
 }
