@@ -1,5 +1,7 @@
+const BASE = "/pat-an-uma/"
+
 async function loadHeader() {
-    const response = await fetch("header.html");
+    const response = await fetch(BASE + "header.html");
 
     if (!response.ok) {
         throw new Error("Failed to load header");
