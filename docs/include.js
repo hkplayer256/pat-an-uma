@@ -14,7 +14,7 @@ async function loadHeader() {
 loadHeader().catch(console.error);
 
 async function loadFooter() {
-    const response = await fetch("footer.html");
+    const response = await fetch(BASE + "footer.html");
 
     if (!response.ok) {
         throw new Error("Failed to load footer");
