@@ -25,6 +25,7 @@ body {
 }
 
 a {
+  display: block;
   color: var(--lime-dark);
 }
 
