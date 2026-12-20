@@ -1,66 +1,36 @@
+
 const REPO = "hkplayer256/pat-an-uma";
 
-async function loadLatest64BitAPK() {
-    const button = document.getElementById("download-apk-64bit");
+async function loadDownloads() {
+    const buttons = {
+        "arm64-v8a": document.getElementById("download-apk-64bit"),
+        "armeabi-v7a": document.getElementById("download-apk-32bit")
+    };
 
     try {
-        const response = await fetch(
-            `https://api.github.com/repos/${REPO}/releases`
-        );
+        const res = await fetch(`https://api.github.com/repos/${REPO}/releases`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
 
-        if (!response.ok) {
-            throw new Error(`GitHub API error: ${response.status}`);
+        const releases = await res.json();
+        const assets = releases.flatMap(r => r.assets);
+
+        for (const [abi, button] of Object.entries(buttons)) {
+            const apk = assets.find(a => a.name.toLowerCase().includes(abi));
+
+            if (!apk) throw new Error(`Missing ${abi} APK`);
+
+            button.href = apk.browser_download_url;
+            button.textContent = abi === "arm64-v8a"
+                ? "Download APK - 64 Bit"
+                : "Download APK - 32 Bit";
         }
-
-        const releases = await response.json();
-
-        const apk = releases
-            .flatMap(release => release.assets)
-            .find(asset => asset.name.toLowerCase().endsWith("arm64-v8a.apk"));
-
-        if (!apk) {
-            throw new Error("No APK found in releases.");
-        }
-
-        button.href = apk.browser_download_url;
-        button.textContent = "Download APK - 64 Bit";
-
     } catch (error) {
         console.error(error);
-        button.textContent = "Download unavailable";
+
+        Object.values(buttons).forEach(button => {
+            button.textContent = "Download unavailable";
+        });
     }
 }
 
-async function loadLatest32BitAPK() {
-    const button = document.getElementById("download-apk-32bit");
-
-    try {
-        const response = await fetch(
-            `https://api.github.com/repos/${REPO}/releases`
-        );
-
-        if (!response.ok) {
-            throw new Error(`GitHub API error: ${response.status}`);
-        }
-
-        const releases = await response.json();
-
-        const apk = releases
-            .flatMap(release => release.assets)
-            .find(asset => asset.name.toLowerCase().endsWith("armeabi-v7a.apk"));
-
-        if (!apk) {
-            throw new Error("No APK found in releases.");
-        }
-
-        button.href = apk.browser_download_url;
-        button.textContent = "Download APK - 32 Bit";
-
-    } catch (error) {
-        console.error(error);
-        button.textContent = "Download unavailable";
-    }
-}
-
-loadLatest64BitAPK();
-loadLatest32BitAPK();
+loadDownloads();
