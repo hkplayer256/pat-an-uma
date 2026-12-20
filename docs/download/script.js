@@ -1,7 +1,7 @@
 const REPO = "hkplayer256/pat-an-uma";
 
 async function loadLatest64BitAPK() {
-    const button = document.getElementById("download-apk");
+    const button = document.getElementById("download-apk-64bit");
 
     try {
         const response = await fetch(
@@ -32,7 +32,7 @@ async function loadLatest64BitAPK() {
 }
 
 async function loadLatest32BitAPK() {
-    const button = document.getElementById("download-apk");
+    const button = document.getElementById("download-apk-32bit");
 
     try {
         const response = await fetch(
