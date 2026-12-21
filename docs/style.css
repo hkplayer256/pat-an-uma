@@ -213,6 +213,10 @@ figcaption {
   padding-bottom: 46px;
 }
 
+.download-label {
+  text-transform: capitalize;
+}
+
 footer {
   max-width: 860px;
   margin: 0 auto;
