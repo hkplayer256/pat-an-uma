@@ -14,7 +14,9 @@ async function loadDownloads() {
 
     const releases = await res.json();
 
-    label.textContent = `Download ${releases.tag_name
+    const latest = releases[0];
+
+    label.textContent = `Download ${latest.tag_name
     .replace(/-/g, " ")
     .replace(/\b\w/g, c => c.toUpperCase())}`;
 
