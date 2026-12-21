@@ -2,7 +2,7 @@
 const REPO = "hkplayer256/pat-an-uma";
 
 async function loadDownloads() {
-  const label = document.getElementById("download-label")
+  const label = document.getElementById("download-label");
   const buttons = {
     "arm64-v8a": document.getElementById("download-apk-64bit"),
     "armeabi-v7a": document.getElementById("download-apk-32bit")
@@ -33,7 +33,7 @@ async function loadDownloads() {
   } catch (error) {
     console.error(error);
 
-    label.textContent = "Download unavailable"
+    label.textContent = "Download unavailable";
 
     Object.values(buttons).forEach(button => {
       button.textContent = "Download unavailable";
