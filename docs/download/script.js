@@ -13,12 +13,12 @@ async function loadDownloads() {
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
 
     const releases = await res.json();
+    
+    //const latest = releases[0];
 
-    const latest = releases[0];
-
-    label.textContent = `Download ${latest.tag_name
-    .replace(/-/g, " ")
-    .replace(/\b\w/g, c => c.toUpperCase())}`;
+    //label.textContent = `Download ${latest.tag_name
+    //.replace(/-/g, " ")
+    //.replace(/\b\w/g, c => c.toUpperCase())}`;
 
     const assets = releases.flatMap(r => r.assets);
 
