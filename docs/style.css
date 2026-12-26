@@ -84,13 +84,13 @@ main {
   border-bottom: 1px solid var(--line);
   border-radius: 12px;
   background-image:
-    linear-gradient(
-      0deg,
-      rgba(255, 255, 255, 1.0),
-      rgba(255, 255, 255, 0.5),
-      rgba(255, 255, 255, 0.5)
-    ),
-    url("assets/screenshot-2.png");
+  linear-gradient(
+    0deg,
+    rgba(255, 255, 255, 1.0),
+    rgba(255, 255, 255, 0.5),
+    rgba(255, 255, 255, 0.5)
+  ),
+  url("assets/screenshot-2.png");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -134,14 +134,14 @@ h1 {
   font-weight: 700;
   -webkit-text-stroke: 0;
   text-shadow:
-    1px 1px 0 var(--lime-dark),
-    -1px -1px 0 var(--lime-dark),
-    1px -1px 0 var(--lime-dark),
-    -1px 1px 0 var(--lime-dark),
-    0 2px 0 var(--lime-dark),
-    0 -2px 0 var(--lime-dark),
-    2px 0 0 var(--lime-dark),
-    -2px 0 0 var(--lime-dark);
+  1px 1px 0 var(--lime-dark),
+  -1px -1px 0 var(--lime-dark),
+  1px -1px 0 var(--lime-dark),
+  -1px 1px 0 var(--lime-dark),
+  0 2px 0 var(--lime-dark),
+  0 -2px 0 var(--lime-dark),
+  2px 0 0 var(--lime-dark),
+  -2px 0 0 var(--lime-dark);
 }
 
 .button + span {
@@ -150,6 +150,26 @@ h1 {
 
 .button:hover {
   background: var(--lime-dark);
+}
+
+.discord-button {
+  display: block;
+  margin-bottom: 10px;
+  padding: 10px 18px;
+  border-radius: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 20px;
+  background: #5865F2;
+  color: white;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.discord-button img {
+  width: 24px;
+  height: 24px;
 }
 
 .small-note {
@@ -231,20 +251,20 @@ footer p {
 
 @media (max-width: 620px) {
   .site-header {
-    align-items: flex-start;
-    flex-direction: column;
+  align-items: flex-start;
+  flex-direction: column;
   }
 
   nav {
-    gap: 14px;
+  gap: 14px;
   }
 
   .intro {
-    padding: 54px 0 48px;
+  padding: 54px 0 48px;
   }
 
   .screenshots {
-    grid-template-columns: repeat(2, 1fr);
-    max-width: 360px;
+  grid-template-columns: repeat(2, 1fr);
+  max-width: 360px;
   }
 }
