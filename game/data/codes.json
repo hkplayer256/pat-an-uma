@@ -18,5 +18,12 @@
     "gives": [
       {"item": "carat", "value": 100}
     ]
+  },
+  "b21e8d2e7b7994aaf4074449cda3785eea974322a9c99f93a46fbffec0695556": {
+    "expires_at": 0,
+    "gives": [
+      {"item": "carat", "value": 1500},
+      {"type": "character", "item": "9008"}
+    ]
   }
 }
