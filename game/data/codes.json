@@ -1,26 +1,30 @@
 {
   "0e2226b5235f0ff94a276eb4d07a3bfea74b7e3b8b85e9efca6c18430f041bf8": {
+    "min_build_num": 7,
     "gives": [
       {"item": "carat", "value": 50}
     ]
   },
   "82f4801cc76db24a67986077d2123fc55e6fe7000ec50da1bc2a36fefd25e52a": {
+    "min_build_num": 7,
     "gives": [
       {"item": "carat", "value": 100}
     ]
   },
   "08326a75df124dd9249209adb204f433f8234973b73a93dd3749f7142fe6de02": {
+    "min_build_num": 7,
     "gives": [
       {"item": "carat", "value": 100}
     ]
   },
   "f4fec279d3deeb10ac1136afc102898732d109c96ed0be1d138f87eff1fdef75": {
+    "min_build_num": 7,
     "gives": [
       {"item": "carat", "value": 100}
     ]
   },
   "b21e8d2e7b7994aaf4074449cda3785eea974322a9c99f93a46fbffec0695556": {
-    "min_build_num": 8,
+    "min_build_num": 7,
     "expires_at": 1799280000,
     "gives": [
       {"item": "carat", "value": 1500},
