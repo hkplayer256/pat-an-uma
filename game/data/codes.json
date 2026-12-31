@@ -23,11 +23,11 @@
       {"item": "carat", "value": 100}
     ]
   },
-  "_b21e8d2e7b7994aaf4074449cda3785eea974322a9c99f93a46fbffec0695556": {
+  "b21e8d2e7b7994aaf4074449cda3785eea974322a9c99f93a46fbffec0695556": {
     "min_build_num": 7,
     "expires_at": 1799280000,
     "gives": [
-      {"item": "carat", "value": 1500},
+      {"item": "carat", "value": 2000},
       {"type": "character", "item": "9008"},
       {"type": "achievement", "item": "new_year_2027"}
     ]
